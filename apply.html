@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>Apply | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="">
+
+</head>
+
+<body>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="index.html#rent">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- APPLICATION PAGE: the full application form -->
+    <main class="page">
+        <div class="wrap">
+            <div class="box">
+
+                <span class="eyebrow">Apply</span>
+                <h2>Application form</h2>
+                <p class="lead">Fill in your details and we will get back to you.</p>
+
+                <!-- EDIT HERE: applications are emailed to the address at the end of the action line below (swap it for the owner's email later).
+                     The very first submission needs a one-time confirmation click in that inbox (FormSubmit). -->
+                <form class="f" data-mail method="POST" action="https://formsubmit.co/machethetumelo070@gmail.com">
+
+                    <!-- Hidden settings for the email: subject line, no captcha, table layout, thank you page, time stamp -->
+                    <input type="hidden" name="_subject" value="New Application - Victory Ticket">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="">
+                    <input type="hidden" class="stamp" name="Consent Accepted At">
+
+
+                    <!-- NAME: first name and surname -->
+                    <div class="row">
+                        <label>
+                            First name
+                            <input name="First Name" required autocomplete="given-name">
+                        </label>
+                        <label>
+                            Surname
+                            <input name="Surname" required autocomplete="family-name">
+                        </label>
+                    </div>
+
+                    <!-- ID NUMBER (13 digits) and STUDENT NUMBER (optional) -->
+                    <div class="row">
+                        <label>
+                            ID number
+                            <input name="ID Number" inputmode="numeric" pattern="[0-9]{13}" maxlength="13" placeholder="13-digit ID number" required>
+                        </label>
+                        <label>
+                            Student number
+                            <input name="Student Number" placeholder="Leave blank if not yet registered">
+                        </label>
+                    </div>
+
+                    <!-- PHONE and EMAIL -->
+                    <div class="row">
+                        <label>
+                            Phone number
+                            <input type="tel" name="Phone Number" pattern="(\+27|0)[0-9]{9}" placeholder="e.g. 071 234 5678" required autocomplete="tel">
+                        </label>
+                        <label>
+                            Email address
+                            <input type="email" name="Email Address" required autocomplete="email">
+                        </label>
+                    </div>
+
+                    <!-- GENDER and INSTITUTION. EDIT HERE: add or remove institutions in the second dropdown -->
+                    <div class="row">
+                    <label>
+                        Gender
+                        <select name="Gender" required>
+                            <option value="">Select an option</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label>
+                        Institution
+                        <select name="Institution" required>
+                            <option value="">Select an option</option>
+                            <option>Nelson Mandela University</option>
+                            <option>Rosebank College</option>
+                            <option>PE TVET College</option>
+                            <option>University of Johannesburg</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    </div>
+
+                    <!-- STUDENT STATUS and PROPERTY.
+                         EDIT HERE: when you add a new property, add a line for it in the Property dropdown.
+                         The words must match the property name exactly. -->
+                    <div class="row">
+                    <label>
+                        Student status
+                        <select name="Student Status" required>
+                            <option value="">Select an option</option>
+                            <option>First Year</option>
+                            <option>Returning Student</option>
+                        </select>
+                    </label>
+                    <label>
+                        Property
+                        <select name="Property" required>
+                            <option value="">Select a property</option>
+                            <option>10 Havelock Street</option>
+                        </select>
+                    </label>
+                    </div>
+
+                    <!-- ROOM TYPE and NSFAS FUNDED -->
+                    <div class="row">
+                    <label>
+                        Room type
+                        <select name="Room Type" required>
+                            <option value="">Select an option</option>
+                            <option>Single Room</option>
+                            <option>Sharing Room</option>
+                        </select>
+                    </label>
+                    <label>
+                        NSFAS funded?
+                        <select name="NSFAS Funded" required>
+                            <option value="">Select an option</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </label>
+                    </div>
+
+                    <!-- EMERGENCY CONTACT: name and number -->
+                    <div class="row">
+                        <label>
+                            Emergency contact name
+                            <input name="Emergency Contact Name" required>
+                        </label>
+                        <label>
+                            Emergency contact number
+                            <input type="tel" name="Emergency Contact Number" pattern="(\+27|0)[0-9]{9}" required>
+                        </label>
+                    </div>
+
+                    <!-- ADDITIONAL NOTES -->
+                    <label>
+                        Additional notes
+                        <textarea name="Additional Notes" rows="3" placeholder="Anything else you'd like us to know?"></textarea>
+                    </label>
+
+
+                    <!-- THREE REQUIRED TICK BOXES: declaration, terms and policies, privacy consent -->
+                    <label class="ck">
+                        <input type="checkbox" name="Declaration Accepted" value="Yes" required>
+                        I confirm the information I have given is true and complete.
+                    </label>
+
+                    <label class="ck">
+                        <input type="checkbox" name="Terms Accepted" value="Yes" required>
+                        I have read and agree to the
+                        <a href="terms.html" target="_blank">Terms</a>,
+                        <a href="cancellation-policy.html" target="_blank">Cancellation Policy</a>
+                        and
+                        <a href="residence-rules.html" target="_blank">Residence Rules</a>.
+                    </label>
+
+                    <label class="ck">
+                        <input type="checkbox" name="Privacy Consent" value="Yes" required>
+                        I consent to my information being used as set out in the
+                        <a href="privacy.html" target="_blank">Privacy Policy</a>.
+                    </label>
+
+                    <!-- SUBMIT BUTTON -->
+                    <button class="btn" type="submit">Submit application</button>
+
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

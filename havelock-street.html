@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>10 Havelock Street | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="">
+
+</head>
+
+<body>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="index.html#rent">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- PROPERTY PAGE: photos, details, viewing request and map for one property -->
+    <main class="page">
+        <div class="wrap">
+
+            <a href="properties.html" class="notice"><i class="fas fa-arrow-left"></i> All properties</a>
+
+            <!-- EDIT HERE: property name -->
+            <h1 style="margin-top:14px;color:var(--navy);text-transform:uppercase;font-size:clamp(30px,6vw,52px)">10 Havelock Street</h1>
+
+            <!-- EDIT HERE: suburb and city -->
+            <p class="lead"><i class="fas fa-location-dot"></i> Central, Port Elizabeth</p>
+
+
+            <!-- PHOTO GALLERY: the first photo is the big one, the next four sit beside it, and the rest open in the photo viewer
+                 (tap any photo; use the arrows, swipe or the keyboard arrows to go through them one by one).
+                 EDIT HERE: photos live in images/havelock-street/ and are called front.jpg, 1.jpg and 2.jpg -->
+            <div class="gal" aria-label="Property photos">
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/front.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/1.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/2.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/3.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/4.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/5.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/6.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/7.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/8.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/9.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/10.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/11.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/12.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/13.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/14.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="ph rv">
+                    Photo
+                    <img src="images/havelock-street/15.jpeg" alt="10 Havelock Street photo" loading="lazy" onerror="this.remove()">
+                </div>
+            </div>
+
+
+            <!-- DETAILS AND VIEWING REQUEST: text on the left, viewing form on the right -->
+            <div class="split">
+
+                <!-- About this property -->
+                <div>
+                    <span class="eyebrow">About this property</span>
+
+                    <!-- EDIT HERE: describe the property. Only write things that are confirmed. -->
+                    <p class="lead" style="margin-top:0">Ensuite single and sharing rooms with Wi-Fi included.</p>
+
+                    <!-- EDIT HERE: the little green tags. Copy a tag line to add one, delete a line to remove one. -->
+                    <p style="margin-top:16px"><span class="tag">19 single rooms</span><span class="tag">10 sharing rooms</span><span class="tag">Every room ensuite</span><span class="tag">Wi-Fi included</span></p>
+
+                    <!-- Apply button: opens the application form with this property already chosen -->
+                    <p style="margin-top:22px"><a class="btn" href="apply.html?property=10%20Havelock%20Street">Apply for this property</a></p>
+                </div>
+
+                <!-- Viewing request: opens WhatsApp or a phone call (no email needed).
+                     EDIT HERE: the number is 071 411 8448. -->
+                <div class="card">
+                    <h3 style="color:var(--navy)">Request a viewing</h3>
+                    <p class="notice" style="margin-top:10px">Message or call us to book a time to see this property.</p>
+                    <p style="margin-top:18px;display:grid;gap:12px">
+                        <a class="btn" href="https://wa.me/27714118448?text=Hi%20Victory%20Ticket%2C%20I%27d%20like%20to%20view%2010%20Havelock%20Street." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                        <a class="btn outline" href="tel:+27714118448"><i class="fas fa-phone"></i> Call 071 411 8448</a>
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- MAP: Google map of the property address.
+                 EDIT HERE: change the address inside src=" ... q=ADDRESS ..." (use + instead of spaces) -->
+            <div class="map">
+                <iframe title="Map to 10 Havelock Street" loading="lazy" src="https://www.google.com/maps?q=10+Havelock+Street,+Central,+Port+Elizabeth&output=embed"></iframe>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

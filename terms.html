@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>Terms &amp; Conditions | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="">
+
+</head>
+
+<body>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="index.html#rent">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- TERMS AND CONDITIONS PAGE: policy text. Each numbered block below is one section.
+         EDIT HERE: have the client (or a lawyer) read every section before the site goes live. -->
+    <main class="page legal">
+        <div class="wrap">
+            <div class="box">
+
+                <!-- PAGE HEADING: small label, title and one-line summary -->
+                <span class="eyebrow">Policies</span>
+                <h1 style="color:var(--navy);text-transform:uppercase;font-size:clamp(28px,5vw,40px)">
+                    Terms &amp; Conditions
+                </h1>
+                <p class="lead">The basics of using this website and applying for accommodation.</p>
+
+                <!-- INTRO BOX: shaded summary at the top of the page -->
+                <div class="legal-callout">
+                    These Terms govern use of this website and the online accommodation application
+                    process. They do not replace a written accommodation agreement or lease. If you
+                    are offered accommodation, the signed agreement will contain the property
+                    specific fees, dates and obligations that apply to your stay, subject to
+                    applicable law.
+                </div>
+
+                <!-- QUICK LINKS: jump to a section of this page -->
+                <nav class="legal-toc" aria-label="Terms sections">
+                    <a href="#use">Website use</a>
+                    <a href="#application">Applications</a>
+                    <a href="#allocation">Allocation</a>
+                    <a href="#payments">Payments</a>
+                    <a href="#cancellation">Cancellation</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#communications">Communications</a>
+                    <a href="#general">General</a>
+                </nav>
+
+
+                <!-- SECTION: 1. Using the Website -->
+                <section class="legal-card" id="use">
+                    <h2>1. Using the Website</h2>
+                    <p>
+                        Victory Ticket provides this website to share information about its student
+                        accommodation, properties, facilities and application process. You may use
+                        the website only for lawful purposes and must not interfere with its
+                        security, operation or availability.
+                    </p>
+                    <p>
+                        Information and photographs are provided to help applicants understand the
+                        accommodation. We try to keep website information accurate and current, but
+                        availability, room features and other details may change.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 2. Application Process -->
+                <section class="legal-card" id="application">
+                    <h2>2. Application Process</h2>
+                    <p>
+                        When you submit an application, you must provide information that is
+                        accurate, complete and current to the best of your knowledge. This includes
+                        your contact details, identity information, institution, student status,
+                        funding information, accommodation preferences and emergency contact
+                        information.
+                    </p>
+                    <p>
+                        Materially false, misleading or incomplete information may result in an
+                        application being declined or an allocation being withdrawn where this is
+                        reasonable and lawful.
+                    </p>
+                    <p>
+                        If you are under 18 or otherwise do not have full legal capacity to enter
+                        into an accommodation agreement, a parent, guardian or other legally
+                        authorised person may need to participate in the contracting process.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 3. Accommodation and Room Allocation -->
+                <section class="legal-card" id="allocation">
+                    <h2>3. Accommodation and Room Allocation</h2>
+                    <p>
+                        Submitting an application does not guarantee accommodation. Allocation is
+                        subject to availability, application approval, the relevant property
+                        requirements and completion of any further steps communicated to you.
+                    </p>
+                    <p>
+                        We will try to consider your selected property and room type, but Victory
+                        Ticket cannot guarantee a specific room, building position or preference
+                        unless it is confirmed in writing.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 4. Fees, Deposits and Payment -->
+                <section class="legal-card" id="payments">
+                    <h2>4. Fees, Deposits and Payment</h2>
+                    <p>
+                        Any application fee, deposit, rental amount, service charge or other
+                        accommodation fee that applies will be communicated to you before it becomes
+                        payable and, where applicable, will be recorded in your written offer or
+                        accommodation agreement.
+                    </p>
+                    <p>
+                        You are responsible for making payments by the due dates stated in the
+                        applicable written agreement. Victory Ticket will not treat a fee as payable
+                        merely because it appears on this website unless it has been properly
+                        communicated as part of your application or accommodation arrangement.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 5. Withdrawals, Cancellations and Refunds -->
+                <section class="legal-card" id="cancellation">
+                    <h2>5. Withdrawals, Cancellations and Refunds</h2>
+                    <p>
+                        You may withdraw an application by contacting Victory Ticket in writing.
+                        Once accommodation has been accepted or a written agreement has been signed,
+                        cancellation rights, notice periods and any reasonable charges will depend
+                        on the applicable agreement and South African law.
+                    </p>
+                    <p>
+                        Please read the <a href="cancellation-policy.html">Cancellation Policy</a>
+                        before accepting accommodation.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 6. Residence Conduct -->
+                <section class="legal-card">
+                    <h2>6. Residence Conduct</h2>
+                    <p>
+                        If you are accepted for accommodation, you must comply with the
+                        <a href="residence-rules.html">Residence Rules</a>, reasonable safety and
+                        security requirements, and any property-specific house rules provided to
+                        you. Serious or repeated breaches may be dealt with in accordance with the
+                        accommodation agreement and applicable law.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 7. Privacy and Personal Information -->
+                <section class="legal-card" id="privacy">
+                    <h2>7. Privacy and Personal Information</h2>
+                    <p>
+                        Victory Ticket processes applicant and resident personal information for
+                        accommodation related purposes. Details about the information collected, why
+                        it is used, service providers, retention, security and your rights are
+                        explained in the <a href="privacy.html">Privacy Policy</a>.
+                    </p>
+                    <p>
+                        Consent given for processing an accommodation application is not treated as
+                        consent to receive unrelated direct marketing.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 8. Electronic Communications -->
+                <section class="legal-card" id="communications">
+                    <h2>8. Electronic Communications</h2>
+                    <p>
+                        By providing an email address or phone number, you agree that Victory Ticket
+                        may contact you electronically about your application, accommodation,
+                        documents, payments, notices, maintenance, emergencies and other matters
+                        directly related to the accommodation relationship.
+                    </p>
+                    <p>
+                        Important communications may be sent by email, phone call, or SMS using the
+                        contact details you provide. You are responsible for keeping those details
+                        up to date.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 9. Third Party Services and Links -->
+                <section class="legal-card">
+                    <h2>9. Third Party Services and Links</h2>
+                    <p>
+                        The website may use or link to third party services for forms, automation,
+                        hosting, maps, fonts, icons or other website functions. Those providers may
+                        have their own terms and privacy practices. Victory Ticket is not
+                        responsible for third party websites that you choose to visit.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 10. Intellectual Property -->
+                <section class="legal-card">
+                    <h2>10. Intellectual Property</h2>
+                    <p>
+                        Unless otherwise stated, the Victory Ticket name, website design, original
+                        text, photographs and other original website material belong to Victory
+                        Ticket or are used with permission. You may not copy, republish or
+                        commercially exploit that material without permission, except where the law
+                        allows it.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 11. Availability and Liability -->
+                <section class="legal-card">
+                    <h2>11. Availability and Liability</h2>
+                    <p>
+                        We aim to keep the website available and accurate, but uninterrupted access
+                        cannot be guaranteed. To the extent permitted by law, Victory Ticket is not
+                        responsible for losses caused solely by temporary website unavailability,
+                        third-party service failures or information supplied by third parties.
+                    </p>
+                    <p>
+                        Nothing in these Terms excludes or limits any right or remedy that cannot
+                        lawfully be excluded under South African law.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 12. Changes, Law and Contact -->
+                <section class="legal-card" id="general">
+                    <h2>12. Changes, Law and Contact</h2>
+                    <p>
+                        These Terms may be updated when the website, application process or legal
+                        requirements change. The latest version will be published on this page with
+                        the updated date.
+                    </p>
+                    <p>
+                        These Terms are governed by the laws of the Republic of South Africa. Any
+                        accommodation-specific dispute will also be subject to the applicable
+                        written accommodation agreement and any statutory dispute-resolution rights
+                        available to the parties.
+                    </p>
+                    <div class="legal-contact">
+                        <div><strong>Business</strong>Victory Ticket</div>
+                        <div><strong>Website</strong>this website</div>
+                        <div><strong>Phone / WhatsApp</strong><a href="tel:+27714118448">071 411 8448</a> · <a href="https://wa.me/27714118448" target="_blank" rel="noopener">WhatsApp</a></div>
+                        <div><strong>Location</strong>Port Elizabeth, Eastern Cape, South Africa</div>
+                    </div>
+                </section>
+
+
+                <!-- LINKS TO THE OTHER POLICY PAGES -->
+                <div class="legal-crosslinks" aria-label="Other legal documents">
+                    <a href="terms.html"><span>Legal</span><strong>Terms &amp; Conditions</strong></a>
+                    <a href="privacy.html"><span>Privacy</span><strong>Privacy Policy</strong></a>
+                    <a href="residence-rules.html"><span>Living</span><strong>Residence Rules</strong></a>
+                    <a href="cancellation-policy.html"><span>Bookings</span><strong>Cancellation Policy</strong></a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

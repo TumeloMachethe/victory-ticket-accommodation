@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>Student Accommodation, Port Elizabeth | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="Safe student accommodation in Gqeberha (Port Elizabeth). NSFAS and private students welcome. Applications for 2027 are open.">
+
+    <!-- LOADING SCREEN SWITCH: sets the saved light/dark mode before the page draws and turns on the loading skeleton (script.js turns it off again) -->
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('is-loading');
+            try {
+                var t = localStorage.getItem('vt-theme');
+                if (!t) { t = 'light'; }
+                if (t) { d.dataset.theme = t; }
+            } catch (e) { }
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    <!-- LOADING SKELETON: grey shimmering shapes that show what the page will look like while it loads.
+         script.js fades it away once the page is ready. Only visible while the page loads. -->
+    <div id="skel" aria-hidden="true">
+        <div class="sk-bar"><span class="sk sk-logo"></span><span class="sk sk-pill"></span></div>
+        <div class="sk-wrap">
+            <span class="sk sk-badge"></span>
+            <span class="sk sk-h1"></span>
+            <span class="sk sk-h1 short"></span>
+            <span class="sk sk-p"></span>
+            <span class="sk sk-p short"></span>
+            <div class="sk-btns"><span class="sk sk-btn"></span><span class="sk sk-btn"></span></div>
+            <div class="sk-cards">
+                <div><span class="sk sk-img"></span><span class="sk sk-p"></span><span class="sk sk-p short"></span></div>
+                <div><span class="sk sk-img"></span><span class="sk sk-p"></span><span class="sk sk-p short"></span></div>
+                <div><span class="sk sk-img"></span><span class="sk sk-p"></span><span class="sk sk-p short"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="index.html#rent">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- HERO SECTION: big headline, the 2027 badge and the two main buttons -->
+    <section class="hero">
+
+        <!-- Background photo. Put your photo at images/hero.jpg (it is skipped if the file is missing) -->
+        <img class="bg" src="images/hero.jpg" alt="" onerror="this.remove()">
+
+        <div class="wrap">
+
+            <!-- EDIT HERE: the badge above the headline -->
+            <span class="hero-badge"><i class="dot"></i> Applications for 2027 are open</span>
+
+            <h1>Your ticket to a <span>better</span> student home</h1>
+
+            <!-- EDIT HERE: the sentence under the headline -->
+            <p>Browse our properties, pick the one that suits you, and apply online in a few minutes.</p>
+
+            <div class="cta">
+                <a class="btn" href="properties.html">View properties</a>
+                <a class="btn ghost" href="apply.html">Apply now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST ROW: four confirmed points that overlap the bottom of the hero -->
+    <section class="trust">
+        <div class="wrap">
+            <div class="rv"><i class="fas fa-bus"></i><b>Near the shuttle stop</b></div>
+            <div class="rv"><i class="fas fa-graduation-cap"></i><b>Near campus</b></div>
+            <div class="rv"><i class="fas fa-shield-halved"></i><b>Security</b></div>
+            <div class="rv"><i class="fas fa-wifi"></i><b>Wi-Fi available</b></div>
+        </div>
+    </section>
+
+
+    <!-- OUR PROPERTIES SECTION: one card for each property -->
+    <section style="padding-top:70px">
+        <div class="wrap">
+            <span class="eyebrow">Our properties</span>
+            <h2>Find your home</h2>
+
+            <div class="pgrid">
+
+                <!-- PROPERTY CARD: one card per property.
+                     EDIT HERE to add a property: copy this whole block (from this comment to </a>) and change
+                     the page link, the photo path, the name, the area and the one-line description. -->
+                <a class="pcard rv" href="havelock-street.html">
+                    <div class="ph">
+                        Photo
+                        <img src="images/havelock-street/front.jpeg" alt="10 Havelock Street" loading="lazy" onerror="this.remove()">
+                    </div>
+                    <div class="b">
+                        <h3>10 Havelock Street</h3>
+                        <p><i class="fas fa-location-dot"></i> Central, Port Elizabeth</p>
+                        <p>Ensuite single and sharing rooms with Wi-Fi included.</p>
+                        <span class="go">View property <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <p style="margin-top:26px"><a class="btn sm" href="properties.html">See all properties</a></p>
+        </div>
+    </section>
+
+
+    <!-- RENT SECTION: two cards, NSFAS students and private students -->
+    <section id="rent" style="padding-top:0">
+        <div class="wrap">
+            <span class="eyebrow">Rent</span>
+            <h2>Rent &amp; deposits</h2>
+            <p class="lead">All our properties are in Gqeberha (Port Elizabeth). Here is how rent works for you.</p>
+
+            <div class="rent">
+
+                <!-- NSFAS CARD -->
+                <div class="card rcard rv">
+                    <span class="emoji" aria-hidden="true">🎓</span>
+                    <h3>NSFAS students</h3>
+                    <p>On all rooms, the monthly rent is determined by NSFAS.</p>
+                    <span class="tag"><i class="fas fa-check"></i> No deposit required</span>
+                </div>
+
+                <!-- PRIVATE STUDENTS CARD. EDIT HERE: when you have the real rent amounts, add them in the paragraph. -->
+                <div class="card rcard rv">
+                    <span class="emoji" aria-hidden="true">🔑</span>
+                    <h3>Private students</h3>
+                    <p>A deposit is required to secure your room. Message us for current rent and deposit amounts.</p>
+                    <span class="tag"><i class="fas fa-circle-info"></i> Deposit required</span>
+                </div>
+
+            </div>
+
+            <p style="margin-top:26px"><a class="btn sm" href="https://wa.me/27714118448?text=Hi%20Victory%20Ticket%2C%20I%27d%20like%20to%20know%20about%20rent%20and%20deposits." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Ask about rent on WhatsApp</a></p>
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION: text on a photo background.
+         EDIT HERE: put your photo at images/about.jpg (it is skipped if the file is missing) -->
+    <section class="about" id="about">
+        <img class="abg" src="images/about.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="wrap">
+            <div class="about-text rv">
+                <span class="eyebrow" style="color:#3ed17b">About us</span>
+                <h2>Your home away from home</h2>
+                <p>Victory Ticket provides safe, comfortable student accommodation in Gqeberha, close to the shuttle stop and campuses. We welcome NSFAS and private students, with Wi-Fi available and security you can count on.</p>
+                <p>Our goal is simple: a place where students can feel at home and focus on their studies.</p>
+            </div>
+            <div class="about-points">
+                <div class="rv"><i class="fas fa-shield-halved"></i><b>Safe &amp; secure</b><span>Security you can count on</span></div>
+                <div class="rv"><i class="fas fa-location-dot"></i><b>Well placed</b><span>Near the shuttle stop and campus</span></div>
+                <div class="rv"><i class="fas fa-user-graduate"></i><b>Everyone welcome</b><span>NSFAS and private students</span></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FORECAST SECTION: script.js fills the box below with the Port Elizabeth weather -->
+    <section id="forecast-sec">
+        <div class="wrap">
+            <span class="eyebrow">Forecast</span>
+            <h2>Weather in Port Elizabeth</h2>
+
+            <div class="fc" id="forecast">
+                <div class="skel-box now sk"></div>
+                <div class="skel-box sk"></div><div class="skel-box sk"></div><div class="skel-box sk"></div><div class="skel-box sk"></div><div class="skel-box sk"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US SECTION: four small cards. Only say things that are confirmed and true. -->
+    <section id="why" style="padding-top:0">
+        <div class="wrap">
+            <span class="eyebrow">Why choose us</span>
+            <h2>Why Victory Ticket</h2>
+
+            <div class="why">
+
+                <!-- EDIT HERE: each card has an icon, a title and one sentence -->
+                <div class="card rv">
+                    <i class="fas fa-house"></i>
+                    <h3>Student-focused homes</h3>
+                    <p>Places chosen with students in mind.</p>
+                </div>
+
+                <div class="card rv">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Wi-Fi where listed</h3>
+                    <p>Each property page shows what is included.</p>
+                </div>
+
+                <div class="card rv">
+                    <i class="fas fa-file-pen"></i>
+                    <h3>One simple application</h3>
+                    <p>Apply online from your phone in minutes.</p>
+                </div>
+
+                <div class="card rv">
+                    <i class="fas fa-scale-balanced"></i>
+                    <h3>Clear policies</h3>
+                    <p>Privacy, terms, cancellations and house rules are open to read.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STUDENTS WE ACCOMMODATE SECTION: navy band with the institutions -->
+    <section class="band">
+        <div class="wrap">
+            <span class="eyebrow" style="color:#3ed17b">Students we welcome</span>
+            <h2>Built for students</h2>
+
+            <!-- EDIT HERE: one box per institution (short letters in the green square, then the name) -->
+            <div class="inst">
+                <div class="rv">
+                    <span>NMU</span>
+                    Nelson Mandela University
+                </div>
+                <div class="rv">
+                    <span>PE</span>
+                    PE College
+                </div>
+                <div class="rv">
+                    <span>RC</span>
+                    Rosebank College
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING SECTION: last call to action before the footer -->
+    <section class="closing">
+        <div class="wrap">
+            <div class="closing-card rv">
+                <h2>Ready to find your perfect home?</h2>
+                <p>Browse our properties and apply online in a few minutes.</p>
+                <div class="cta">
+                    <a class="btn" href="properties.html">Browse properties</a>
+                    <a class="btn ghost" href="apply.html">Apply now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

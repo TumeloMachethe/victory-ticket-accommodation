@@ -1,0 +1,1725 @@
+/*
+   ==============================================================
+   VICTORY TICKET - STYLE SHEET (style.css)
+   ==============================================================
+   This file controls how every page looks: colours, fonts, spacing,
+   buttons, cards and the phone layout.
+
+   HOW TO READ IT
+   - The file is split into numbered sections. Each section starts with
+     a box like this one that says what it controls.
+   - Each rule has a name (like .btn), then curly brackets { }, then one
+     setting per line.
+   - Rules at the very end (MOBILE RULES) change the layout on phones.
+
+   TIP: to change the green or navy everywhere, only edit section 1.
+   ==============================================================
+*/
+
+/* ============================================================
+   1. COLOURS AND FONT
+   These are the brand colours and the font. Change a colour here and it changes
+   everywhere on the site.
+   The second block (data-theme=dark) holds the colours used in dark mode.
+   ============================================================ */
+
+/* Brand colours and the font. --navy, --green and --slate come from the logo. */
+:root {
+    --navy: #0b3a6f;
+    --green: #15a24f;
+    --slate: #5b6b7b;
+    --bg: #f5f8fb;
+    --card: #fff;
+    --text: #14243a;
+    --muted: #5b6b7b;
+    --line: #dde5ee;
+    --r: 20px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --f: 'Arimo', Arial, Helvetica, sans-serif;
+}
+
+/* Dark mode colours. script.js switches this on when the dark mode button is pressed. */
+[data-theme=dark] {
+    --bg: #07182b;
+    --card: #0e2744;
+    --text: #eaf1f9;
+    --muted: #9fb2c7;
+    --line: #1c3a5c;
+    --navy: #6fb0f5;
+}
+
+/* ============================================================
+   2. BASIC PAGE SETTINGS
+   Default look for the whole page: spacing, text, links, images and the
+   centred content column (.wrap) that every page uses.
+   ============================================================ */
+
+/* Makes sizing predictable and removes the default browser spacing. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: var(--f);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* The centred content column. Every page section sits inside one of these. */
+.wrap {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 22px;
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+}
+
+/* Default space above and below each page section. */
+section {
+    padding: 84px 0;
+}
+
+/* ============================================================
+   3. HEADINGS AND SMALL TEXT
+   Big uppercase headings, the small green label above a heading (.eyebrow)
+   and the grey intro paragraph under a heading (.lead).
+   ============================================================ */
+
+h1 {
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+}
+
+/* Section headings: big, navy, uppercase. */
+h2 {
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--navy);
+    text-transform: uppercase;
+}
+
+h3 {
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.lead {
+    color: var(--muted);
+    max-width: 620px;
+    margin-top: 14px;
+}
+
+/* ============================================================
+   4. NAVIGATION (TOP MENU)
+   The bar at the top of every page: logo, links, dark mode button and the
+   phone menu button (the burger).
+   ============================================================ */
+
+/* The top bar. It stays fixed at the top while scrolling and has a soft blur behind it. */
+header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 68px;
+}
+
+nav .logo img {
+    height: 44px;
+    width: auto;
+}
+
+/* The menu links. On phones these are hidden until the burger is tapped (see MOBILE RULES). */
+.links {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.links a:hover {
+    color: var(--green);
+}
+
+/* The round dark / light mode button. */
+#theme {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* The phone menu button. Hidden on large screens, shown on phones (see MOBILE RULES). */
+#burger {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+}
+
+/* ============================================================
+   5. BUTTONS
+   Green round buttons. .ghost is the see-through version used on the navy
+   hero. .sm is the smaller version used in the top menu.
+   ============================================================ */
+
+/* Basic green button. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 15px;
+    border: 2px solid var(--green);
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+    font-family: var(--f);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    min-height: 48px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px var(--green);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: #fff;
+    border-color: #ffffff88;
+}
+
+.btn.sm {
+    padding: 9px 18px;
+    font-size: 14px;
+}
+
+/* ============================================================
+   6. HERO (BIG BANNER AT THE TOP OF THE HOME PAGE)
+   Navy banner with the big headline, the roof-arc shape and the buttons.
+   ============================================================ */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: 150px 0 130px;
+    background: linear-gradient(135deg, #071f3d, #0b3a6f 60%, #0e5a68);
+}
+
+/* Optional hero photo (images/hero.jpg) shown faintly behind the headline. */
+.hero img.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    animation: kenburns 22s ease-in-out infinite alternate;
+}
+
+/* Soft blue overlay on top of the photo. Darker on the left (where the text is), lighter on the right so the photo shows.
+   EDIT HERE: make the three ".80 / .50 / .22" numbers smaller for an even clearer photo, bigger for a stronger blue. */
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(100deg, rgba(7, 31, 61, .80) 0%, rgba(11, 58, 111, .50) 55%, rgba(14, 90, 104, .22) 100%);
+}
+
+/* The big green roof-arc shape in the corner of the hero. */
+.hero:before {
+    content: "";
+    position: absolute;
+    right: -8%;
+    top: -10%;
+    width: 60%;
+    aspect-ratio: 1;
+    border: 60px solid #15a24f33;
+    border-radius: 50% 50% 0 0/100% 100% 0 0;
+    transform: rotate(0);
+    z-index: 1;
+    animation: floatArc 14s ease-in-out infinite alternate;
+}
+
+.hero .wrap {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 78px);
+    text-transform: uppercase;
+    max-width: 800px;
+}
+
+.hero h1 {
+    text-shadow: 0 2px 24px rgba(4, 16, 32, .35);
+}
+
+/* The green word gets a line that draws itself under it. */
+.hero h1 span {
+    color: #3ed17b;
+    background: linear-gradient(#3ed17b, #3ed17b) no-repeat 0 94% / 0 .07em;
+    animation: underline 1s var(--ease) 1.2s forwards;
+}
+
+.hero p {
+    max-width: 540px;
+    margin: 22px 0 32px;
+    color: #cfe0f3;
+    font-size: 18px;
+}
+
+.cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* "Applications for 2027 are open" badge above the headline. */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    margin-bottom: 20px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .32);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.hero-badge .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3ed17b;
+    box-shadow: 0 0 0 0 rgba(62, 209, 123, .7);
+    animation: pulse 1.8s ease-out infinite;
+}
+
+/* Things in the hero rise into place one after another when the page opens. */
+.hero .wrap > * {
+    animation: heroUp .9s var(--ease) both;
+}
+
+.hero .wrap > :nth-child(2) { animation-delay: .15s; }
+.hero .wrap > :nth-child(3) { animation-delay: .3s; }
+.hero .wrap > :nth-child(4) { animation-delay: .45s; }
+
+@keyframes heroUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.09); }
+}
+
+@keyframes floatArc {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(-3%, 4%) rotate(-3deg); }
+}
+
+@keyframes underline {
+    to { background-size: 100% .07em; }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(62, 209, 123, .7); }
+    100% { box-shadow: 0 0 0 12px rgba(62, 209, 123, 0); }
+}
+
+/* ============================================================
+   6B. TRUST ROW, RENT, ABOUT AND CLOSING SECTIONS (HOME PAGE)
+   ============================================================ */
+
+/* Four white cards that overlap the bottom of the hero. */
+.trust {
+    padding: 0;
+    margin-top: -46px;
+    position: relative;
+    z-index: 3;
+}
+
+.trust .wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.trust .wrap > div {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 18px 40px -26px #0b3a6f;
+}
+
+.trust i {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--green) 16%, transparent);
+    color: var(--green);
+    font-size: 18px;
+}
+
+.trust b {
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+/* Rent and deposit cards. */
+.rent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 34px;
+}
+
+.rcard .emoji {
+    display: block;
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.rcard h3 {
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.rcard p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+/* Small outlined button (used on white cards). */
+.btn.outline {
+    background: transparent;
+    color: var(--green);
+}
+
+/* About section: text over a photo with a navy overlay. */
+.about {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #071f3d, #0b3a6f 60%, #0e5a68);
+}
+
+.about .abg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgba(7, 31, 61, .88), rgba(11, 58, 111, .66));
+}
+
+.about .wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.about h2 {
+    color: #fff;
+}
+
+.about-text p {
+    color: #d6e4f4;
+    margin-top: 18px;
+    font-size: 17px;
+    max-width: 560px;
+}
+
+.about-points {
+    display: grid;
+    gap: 14px;
+}
+
+.about-points > div {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .22);
+    backdrop-filter: blur(8px);
+}
+
+.about-points i {
+    grid-row: span 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.about-points span {
+    font-size: 14px;
+    color: #cfe0f3;
+}
+
+/* Closing call-to-action card above the footer. */
+.closing-card {
+    text-align: center;
+    padding: 56px 28px;
+    border-radius: 28px;
+    color: #fff;
+    background: linear-gradient(135deg, #0b3a6f, #0e5a68 60%, #15a24f);
+}
+
+.closing-card h2 {
+    color: #fff;
+}
+
+.closing-card p {
+    margin: 14px auto 28px;
+    max-width: 480px;
+    color: #e0eefb;
+}
+
+.closing-card .cta {
+    justify-content: center;
+}
+
+/* Footer phone and WhatsApp links. */
+.fcontact {
+    margin-top: 10px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.fcontact a:hover {
+    color: #fff;
+}
+
+.fcontact i {
+    color: #3ed17b;
+    margin-right: 4px;
+}
+
+/* ============================================================
+   7. FLOATING STAT CARDS
+   Row of number cards that overlap the hero. NOT used on any page right now,
+   kept so you can add them later.
+   ============================================================ */
+
+.stats {
+    margin-top: -52px;
+    position: relative;
+    z-index: 2;
+    padding: 0;
+}
+
+.stats .wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 18px 40px -26px #0b3a6f;
+}
+
+.stat b {
+    display: block;
+    font-size: 38px;
+    color: var(--green);
+    line-height: 1;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+/* ============================================================
+   8. PHOTO BOXES AND GENERAL CARDS
+   .split puts two things side by side (text and a card, for example).
+   .ph is a photo box: it shows a coloured placeholder until the real photo loads.
+   .card is a rounded white box.
+   ============================================================ */
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+/* Photo box with a navy-to-green placeholder background. */
+.ph {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: var(--r);
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b3a6f, #15a24f);
+    display: grid;
+    place-items: center;
+    color: #ffffffaa;
+    font-size: 13px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.ph img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 26px;
+    transition: transform .3s var(--ease), border-color .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+/* ============================================================
+   9. ROOM CARDS
+   Cards for room types. NOT used on any page right now, kept so you can add
+   them later.
+   ============================================================ */
+
+.rooms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 36px;
+}
+
+.room {
+    padding: 0;
+    overflow: hidden;
+}
+
+.room .ph {
+    border-radius: 0;
+    aspect-ratio: 16/9;
+}
+
+.room div.b {
+    padding: 24px;
+}
+
+.room h3 {
+    font-size: 24px;
+    color: var(--navy);
+}
+
+.room ul {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 20px;
+    display: grid;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.room li:before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+/* ============================================================
+   10. WEATHER FORECAST (HOME PAGE)
+   The 'right now' card and the five day cards. script.js fills them in.
+   ============================================================ */
+
+.fc {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.fc .day {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.fc .day i {
+    font-size: 26px;
+    color: var(--green);
+    margin: 8px 0;
+    display: block;
+}
+
+.fc .now {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 24px;
+}
+
+/* In dark mode the "right now" card turns green. */
+[data-theme=dark] .fc .now {
+    background: #15a24f;
+    color: #04210f;
+}
+
+.fc .now b {
+    font-size: 52px;
+    display: block;
+    line-height: 1;
+}
+
+.fc small {
+    opacity: .8;
+}
+
+/* ============================================================
+   11. WHY CHOOSE US (HOME PAGE)
+   The four small cards with an icon, a title and one sentence.
+   ============================================================ */
+
+.why {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 36px;
+}
+
+.why i {
+    font-size: 26px;
+    color: var(--green);
+    margin-bottom: 14px;
+}
+
+.why h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--navy);
+}
+
+.why p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ============================================================
+   12. STUDENTS WE ACCOMMODATE (NAVY BAND ON THE HOME PAGE)
+   Navy band with a card for each institution.
+   ============================================================ */
+
+.band {
+    background: var(--navy);
+    color: #fff;
+}
+
+.band h2 {
+    color: #fff;
+}
+
+[data-theme=dark] .band {
+    background: #0a2240;
+}
+
+.inst {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 34px;
+}
+
+.inst div {
+    border: 1px solid #ffffff30;
+    border-radius: var(--r);
+    padding: 26px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-weight: 700;
+}
+
+.inst span {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex: none;
+}
+
+/* ============================================================
+   13. MAP
+   The Google map box on the property pages.
+   ============================================================ */
+
+.map {
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-top: 30px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    display: block;
+}
+
+/* ============================================================
+   14. FORMS (APPLICATION FORM AND VIEWING REQUEST)
+   Fields are at least 48px high with 16px text, so phones do not zoom in
+   and fingers can tap them easily.
+   .row puts two fields side by side (one under the other on phones).
+   label.ck is a tick-box line (declaration, terms, privacy).
+   ============================================================ */
+
+form.f {
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+}
+
+form.f .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    min-height: 48px;
+}
+
+select {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    min-height: 48px;
+}
+
+textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    min-height: 48px;
+}
+
+input:focus {
+    outline: 2px solid var(--green);
+    border-color: transparent;
+}
+
+select:focus {
+    outline: 2px solid var(--green);
+    border-color: transparent;
+}
+
+textarea:focus {
+    outline: 2px solid var(--green);
+    border-color: transparent;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    display: grid;
+    gap: 6px;
+}
+
+label.ck {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 400;
+}
+
+label.ck input {
+    width: auto;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   15. FOOTER
+   Dark bar at the bottom of every page: logo, links, email and copyright.
+   ============================================================ */
+
+footer {
+    background: #061729;
+    color: #9fb2c7;
+    padding: 48px 0;
+    font-size: 14px;
+}
+
+footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+footer img {
+    height: 52px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.flinks {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.flinks a:hover {
+    color: #fff;
+}
+
+/* ============================================================
+   16. FADE-IN ANIMATION
+   Things with class 'rv' fade in gently when they scroll into view: they rise a little
+   and grow from slightly smaller to full size. Items that appear together are
+   delayed one after another (the "stagger" is done in script.js).
+   script.js adds the class 'in' when that happens.
+   IMPORTANT: keep this section ABOVE the property cards section below.
+   The order of these two sections decides how the card hover effect behaves.
+   ============================================================ */
+
+/* Starting state: invisible and slightly lower down. */
+/* Starting state: invisible, slightly lower down and slightly smaller ("scale in"). */
+.rv {
+    opacity: 0;
+    transform: translateY(22px) scale(.97);
+    transition: opacity .6s ease-out, transform .5s var(--ease), border-color .25s;
+}
+
+/* End state: visible and in place. */
+.rv.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hover lift for cards that fade in (the Why choose us cards). Only on devices with a mouse,
+   so phones do not get a "stuck" hover after a tap. */
+@media (hover: hover) {
+
+    .card.rv.in:hover {
+        transform: translateY(-4px);
+    }
+
+    .inst div.rv.in:hover {
+        transform: translateY(-3px);
+    }
+
+}
+
+/* ============================================================
+   17. PAGE BOXES (APPLY, THANK YOU AND LEGAL PAGES)
+   .page adds space under the fixed top menu. .box is the white rounded box
+   that holds the form or text. .notice is small grey helper text.
+   ============================================================ */
+
+.page {
+    padding: 130px 0 70px;
+}
+
+.box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 34px;
+    max-width: 780px;
+    margin: auto;
+}
+
+.notice {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ============================================================
+   18. PROPERTY CARDS AND TAGS
+   The grid of property cards on the home page and the Properties page, and
+   the little green tags (19 single rooms, Wi-Fi included, and so on).
+   ============================================================ */
+
+.pgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+    margin-top: 34px;
+}
+
+/* One property card. */
+.pcard {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    transition: opacity .6s ease-out, transform .5s var(--ease), border-color .25s;
+}
+
+.pcard:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.pcard .ph {
+    border-radius: 0;
+    aspect-ratio: 4/3;
+}
+
+.pcard .b {
+    padding: 20px;
+}
+
+.pcard h3 {
+    color: var(--navy);
+    font-size: 22px;
+}
+
+.pcard p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.pcard .go {
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 12px;
+    display: inline-block;
+}
+
+/* Small green label. */
+.tag {
+    display: inline-block;
+    background: color-mix(in srgb, var(--green) 16%, transparent);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    margin: 0 6px 6px 0;
+}
+
+/* ============================================================
+   19. PROPERTY PAGE PHOTO GALLERY
+   One big photo and four smaller ones, plus the full-screen photo viewer.
+   ============================================================ */
+
+/* The photo gallery on a property page: one big photo and four smaller ones.
+   The rest of the photos open in the photo viewer (script.js). */
+.gal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 10px;
+    margin: 26px 0;
+    border-radius: var(--r);
+    overflow: hidden;
+}
+
+.gal .ph {
+    aspect-ratio: 4/3;
+    border-radius: 0;
+    cursor: zoom-in;
+}
+
+/* The first (big) photo covers two columns and two rows. */
+.gal .ph:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+    min-height: 260px;
+}
+
+/* Photos after the fifth are hidden here and only seen in the viewer. */
+.gal .ph:nth-child(n+6) {
+    display: none;
+}
+
+.gal .ph img {
+    transition: transform .5s var(--ease);
+}
+
+@media (hover: hover) {
+    .gal .ph:hover img {
+        transform: scale(1.05);
+    }
+}
+
+.gal .ph:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+}
+
+/* "+11 photos" label on the last visible tile. */
+.gal .more {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    background: rgba(7, 31, 61, .58);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gal-all {
+    margin: -8px 0 26px;
+}
+
+/* ---- Photo viewer (opens when a photo is tapped) ---- */
+.lb {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 14, 28, .95);
+    touch-action: pan-y;
+}
+
+.lb.open {
+    display: flex;
+    animation: lbIn .25s ease-out;
+}
+
+@keyframes lbIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lb figure {
+    margin: 0;
+    max-width: min(94vw, 1200px);
+    text-align: center;
+    color: #cfe0f3;
+    font-size: 14px;
+}
+
+.lb img {
+    max-width: 100%;
+    max-height: 78vh;
+    margin: auto;
+    border-radius: 12px;
+    object-fit: contain;
+    transition: opacity .2s;
+}
+
+.lb img.fade {
+    opacity: 0;
+}
+
+.lb figcaption {
+    margin-top: 14px;
+}
+
+.lb button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .3);
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.lb button:hover {
+    background: var(--green);
+}
+
+.lb .lb-prev {
+    left: max(14px, env(safe-area-inset-left));
+    top: 50%;
+    margin-top: -24px;
+}
+
+.lb .lb-next {
+    right: max(14px, env(safe-area-inset-right));
+    top: 50%;
+    margin-top: -24px;
+}
+
+.lb .lb-close {
+    right: max(14px, env(safe-area-inset-right));
+    top: max(14px, env(safe-area-inset-top));
+}
+
+.lb-msg {
+    padding: 40px 0;
+}
+
+/* ============================================================
+   20. LEGAL PAGES (PRIVACY, TERMS, CANCELLATIONS, RESIDENCE RULES)
+   Text styling for the four policy pages. They all use class 'legal'.
+   ============================================================ */
+
+.legal h2 {
+    font-size: 20px;
+    margin: 26px 0 8px;
+    text-transform: none;
+}
+
+.legal p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.legal li {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.legal ul {
+    padding-left: 20px;
+}
+
+.legal a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* The little row of links at the top of a policy page.
+   FIX: the global "nav" rule (68px tall, one line) was pushing this row out of the white box. */
+.legal .legal-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    gap: 8px 6px;
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+/* The shaded box at the top of a policy page. */
+.legal .legal-callout {
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.legal .legal-toc a {
+    margin: 0;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.legal .legal-toc a:hover {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+/* Each policy section sits inside the paper (the global 84px section padding is switched off here). */
+.legal section.legal-card {
+    padding: 4px 0 10px;
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+}
+
+.legal section.legal-card:first-of-type {
+    border-top: 0;
+}
+
+.legal .legal-contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.legal .legal-contact div {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.legal .legal-contact strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+}
+
+.legal .legal-crosslinks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.legal .legal-crosslinks a {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--text);
+}
+
+.legal .legal-crosslinks a span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.legal .legal-crosslinks a:hover {
+    border-color: var(--green);
+}
+
+/* ============================================================
+   21. MOBILE RULES (SCREENS NARROWER THAN 860 PIXELS)
+   Everything in this section only applies on phones and small tablets.
+   It makes columns stack one under the other, shows the burger menu,
+   makes buttons full width and reduces the big spacing.
+   ============================================================ */
+
+@media (max-width: 860px) {
+
+    /* Side-by-side layouts become one column. */
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .rooms {
+        grid-template-columns: 1fr;
+    }
+
+    .inst {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stat cards and Why-choose-us cards go two per row. */
+    .stats .wrap {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .why {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Forecast: five small day cards in one row. */
+    .fc {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    /* The "right now" card takes the full row. */
+    .fc .now {
+        grid-column: 1/-1;
+    }
+
+    /* Show the burger button. */
+    #burger {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* The menu links become a dropdown panel under the top bar (hidden until opened). */
+    .links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 20px 22px;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+    }
+
+    /* script.js adds the class "open" when the burger is tapped. */
+    .links.open {
+        display: flex;
+    }
+
+    /* Form fields that sat side by side now stack. */
+    form.f .row {
+        grid-template-columns: 1fr;
+    }
+
+    .fc .day {
+        padding: 14px 4px;
+        font-size: 13px;
+    }
+
+    /* Less space between page sections on phones. */
+    section {
+        padding: 60px 0;
+    }
+
+    .hero {
+        padding: 120px 0 90px;
+    }
+
+    /* Gallery: big photo across the top, then four small ones in two rows. */
+    .gal {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: auto;
+    }
+
+    .gal .ph:first-child {
+        grid-column: 1/-1;
+        grid-row: auto;
+        aspect-ratio: 16/9;
+        min-height: 0;
+    }
+
+    .trust {
+        margin-top: -34px;
+    }
+
+    .trust .wrap {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .trust .wrap > div {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .trust i {
+        width: 38px;
+        height: 38px;
+    }
+
+    .trust b {
+        font-size: 13px;
+    }
+
+    .rent {
+        grid-template-columns: 1fr;
+    }
+
+    .about .wrap {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .legal .legal-crosslinks {
+        grid-template-columns: 1fr;
+    }
+
+    #skel .sk-cards {
+        grid-template-columns: 1fr;
+    }
+
+    #skel .sk-cards > div:nth-child(n+2) {
+        display: none;
+    }
+
+    #skel .sk-btns {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #skel .sk-btn {
+        width: 100%;
+    }
+
+    /* Buttons stretch across the full width so they are easy to tap. */
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cta {
+        flex-direction: column;
+    }
+
+    /* Except the small Apply button in the top bar. */
+    nav .btn.sm {
+        width: auto;
+    }
+
+    /* Bigger tap area for each menu link. */
+    .links a {
+        padding: 10px 0;
+        font-size: 16px;
+    }
+
+}
+
+/* ============================================================
+   21B. LOADING SKELETONS
+   Grey shimmering shapes that show what is coming while things load
+   (the home page loading screen, the forecast and the photos).
+   ============================================================ */
+
+.sk {
+    background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 45%, var(--card)) 50%, var(--line) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s linear infinite;
+    border-radius: 10px;
+}
+
+@keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+/* Photo boxes shimmer until their picture has loaded. */
+.ph.sk {
+    background-color: var(--line);
+    color: transparent;
+    border-radius: inherit;
+}
+
+.fc .skel-box {
+    height: 132px;
+    border-radius: var(--r);
+}
+
+.fc .skel-box.now {
+    height: 132px;
+}
+
+/* The full loading screen on the home page. Hidden unless script is loading the page. */
+#skel {
+    display: none;
+}
+
+html.is-loading #skel {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--bg);
+    overflow: hidden;
+    transition: opacity .45s ease;
+}
+
+html.is-loading #skel.out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#skel .sk-bar {
+    height: 68px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+#skel .sk-logo { width: 120px; height: 36px; }
+#skel .sk-pill { width: 80px; height: 36px; border-radius: 99px; }
+
+#skel .sk-wrap {
+    max-width: 1120px;
+    margin: auto;
+    padding: 70px 22px 0;
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+}
+
+#skel .sk-badge { width: 240px; height: 34px; border-radius: 99px; }
+#skel .sk-h1 { width: min(640px, 100%); height: 52px; }
+#skel .sk-h1.short { width: min(420px, 70%); }
+#skel .sk-p { width: min(520px, 100%); height: 16px; }
+#skel .sk-p.short { width: min(300px, 60%); }
+#skel .sk-btns { display: flex; gap: 12px; margin: 10px 0 40px; }
+#skel .sk-btn { width: 150px; height: 48px; border-radius: 99px; }
+
+#skel .sk-cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+#skel .sk-cards > div {
+    display: grid;
+    gap: 12px;
+}
+
+#skel .sk-img { width: 100%; aspect-ratio: 4/3; border-radius: var(--r); }
+
+/* ============================================================
+   22. PAGE-TO-PAGE FADE
+   In newer browsers (Chrome, Edge, Safari 18.2 or later) moving from one page to another
+   fades softly instead of flashing white. Older browsers simply ignore this.
+   ============================================================ */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: .25s;
+}
+
+/* ============================================================
+   23. REDUCED MOTION
+   If a visitor has asked their phone or computer to cut down on
+   movement, switch off all animations and show everything at once.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    @view-transition {
+        navigation: none;
+    }
+
+    * {
+        transition: none!important;
+        animation: none!important;
+    }
+
+    .rv {
+        opacity: 1;
+        transform: none;
+    }
+
+}

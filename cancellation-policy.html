@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>Cancellation Policy | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="">
+
+</head>
+
+<body>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="index.html#rent">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- CANCELLATION POLICY PAGE: policy text. Each numbered block below is one section.
+         EDIT HERE: have the client (or a lawyer) read every section before the site goes live. -->
+    <main class="page legal">
+        <div class="wrap">
+            <div class="box">
+
+                <!-- PAGE HEADING: small label, title and one-line summary -->
+                <span class="eyebrow">Policies</span>
+                <h1 style="color:var(--navy);text-transform:uppercase;font-size:clamp(28px,5vw,40px)">
+                    Cancellation Policy
+                </h1>
+                <p class="lead">How cancellations and changes to an application or booking work.</p>
+
+                <!-- INTRO BOX: shaded summary at the top of the page -->
+                <div class="legal-callout">
+                    This policy explains the general process for withdrawing an application or
+                    cancelling accommodation. It does not override rights you may have under South
+                    African law or the terms of a signed accommodation agreement.
+                </div>
+
+
+                <!-- SECTION: 1. Withdrawing an Application Before Allocation -->
+                <section class="legal-card">
+                    <h2>1. Withdrawing an Application Before Allocation</h2>
+                    <p>
+                        You may withdraw your accommodation application by contacting Victory Ticket
+                        in writing. Please include your full name and enough information for us to
+                        identify the application.
+                    </p>
+                    <p>
+                        If no payment has been made and no accommodation agreement has been
+                        concluded, the withdrawal normally ends the application process without
+                        creating an accommodation obligation.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 2. After an Offer or Reservation -->
+                <section class="legal-card">
+                    <h2>2. After an Offer or Reservation</h2>
+                    <p>
+                        If you have received and accepted an accommodation offer, reserved a room,
+                        or paid a deposit or other fee, the cancellation consequences will depend on
+                        the written terms communicated to you, the stage of the placement process,
+                        any costs already reasonably incurred and applicable law.
+                    </p>
+                    <p>
+                        Any amount described as non refundable, or any cancellation charge, must
+                        still be handled consistently with applicable consumer law and the written
+                        agreement.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 3. After Signing an Accommodation Agreement -->
+                <section class="legal-card">
+                    <h2>3. After Signing an Accommodation Agreement</h2>
+                    <p>
+                        Once a fixed term accommodation agreement or lease has been signed, you
+                        should follow the cancellation clause in that agreement.
+                    </p>
+                    <p>
+                        Where section 14 of the Consumer Protection Act applies, a consumer may
+                        generally cancel a fixed term agreement by giving 20 business days' written
+                        notice, and the supplier may impose a reasonable cancellation penalty
+                        permitted by law. The exact outcome depends on the circumstances and the
+                        agreement.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 4. Refunds -->
+                <section class="legal-card">
+                    <h2>4. Refunds</h2>
+                    <p>
+                        If a refund is due, Victory Ticket will first confirm the amount that is
+                        refundable after considering the written agreement, payments received,
+                        lawful deductions and any reasonable cancellation charge that applies.
+                    </p>
+                    <p>
+                        Approved refunds should be processed within a reasonable period after the
+                        relevant information and payment details have been confirmed. No refund
+                        promise should be treated as final until it has been confirmed by Victory
+                        Ticket in writing.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 5. No Show or Failure to Complete Required Steps -->
+                <section class="legal-card">
+                    <h2>5. No Show or Failure to Complete Required Steps</h2>
+                    <p>
+                        If an applicant accepts accommodation but does not arrive, does not complete
+                        required contracting steps, or stops responding, Victory Ticket may treat
+                        the placement in accordance with the written offer or agreement and
+                        applicable law. We will not automatically assume that every no show permits
+                        the same charge; the applicable terms and circumstances must be considered.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 6. Cancellation by Victory Ticket -->
+                <section class="legal-card">
+                    <h2>6. Cancellation by Victory Ticket</h2>
+                    <p>
+                        Victory Ticket may withdraw an unconfirmed allocation where a room is
+                        unavailable, required information has not been provided, an application
+                        contains materially false information, or another lawful reason prevents the
+                        placement. If an accommodation agreement has already been concluded,
+                        cancellation by Victory Ticket must follow that agreement and applicable
+                        law.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 7. How to Cancel or Withdraw -->
+                <section class="legal-card">
+                    <h2>7. How to Cancel or Withdraw</h2>
+                    <p>
+                        Send the request in writing so there is a record of the date and reason.
+                        Include your full name, phone number, email address, selected property and
+                        any reference or student number that helps identify your application.
+                    </p>
+                    <div class="legal-contact">
+                        <div><strong>Phone / WhatsApp</strong><a href="tel:+27714118448">071 411 8448</a> · <a href="https://wa.me/27714118448" target="_blank" rel="noopener">WhatsApp</a></div>
+                        <div><strong>Website</strong>this website</div>
+                    </div>
+                </section>
+
+
+                <!-- SECTION: 8. Fair Application of This Policy -->
+                <section class="legal-card">
+                    <h2>8. Fair Application of This Policy</h2>
+                    <p>
+                        This policy will be applied together with the Consumer Protection Act,
+                        Rental Housing Act where applicable, POPIA and other South African law.
+                        Nothing in this policy removes a statutory right that cannot legally be
+                        waived.
+                    </p>
+                </section>
+
+
+                <!-- LINKS TO THE OTHER POLICY PAGES -->
+                <div class="legal-crosslinks" aria-label="Other legal documents">
+                    <a href="terms.html"><span>Legal</span><strong>Terms &amp; Conditions</strong></a>
+                    <a href="privacy.html"><span>Privacy</span><strong>Privacy Policy</strong></a>
+                    <a href="residence-rules.html"><span>Living</span><strong>Residence Rules</strong></a>
+                    <a href="cancellation-policy.html"><span>Bookings</span><strong>Cancellation Policy</strong></a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

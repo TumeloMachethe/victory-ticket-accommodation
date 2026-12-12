@@ -1,0 +1,62 @@
+HOW TO ADD A NEW PROPERTY (VICTORY TICKET WEBSITE)
+==================================================
+
+Example: a new property called "22 Main Street" in Summerstrand.
+Use any text editor. Tip: search for the words EDIT HERE to find every
+place you are allowed to change.
+
+STEP 1 - MAKE THE PROPERTY PAGE
+  a. Make a copy of property-template.html.
+  b. Rename the copy with lowercase letters and hyphens, for example:
+         22-main-street.html
+  c. Open the copy and search for EDIT HERE. Change:
+         PROPERTY NAME  ->  22 Main Street
+         PROPERTY-SLUG  ->  22-main-street   (this is the photo folder name)
+         Suburb, City   ->  Summerstrand, Port Elizabeth
+     Then write the description and the green tags (room types and features).
+     Only write things that are confirmed and true.
+  d. The viewing card uses WhatsApp / phone, so no email is needed on property pages.
+
+STEP 2 - ADD THE PHOTOS
+  a. Make a folder called images/22-main-street
+  b. Put three landscape photos inside, each under about 500 KB:
+         front.jpeg  (shown on the property card and as the big gallery photo)
+         1.jpg
+         2.jpg
+  Until the photos exist, a blue-green placeholder shows instead.
+
+STEP 3 - SHOW THE PROPERTY ON THE HOME PAGE AND PROPERTIES PAGE
+  Open index.html and properties.html. In each, find the block that starts
+  with the comment "PROPERTY CARD". Copy the whole block (from the comment
+  down to its closing </a>), paste it straight underneath, and change:
+         the page link (href="22-main-street.html")
+         the photo path (images/22-main-street/front.jpg)
+         the name, the area and the one-line description
+
+STEP 4 - ADD IT TO THE APPLICATION FORM DROPDOWN
+  Open apply.html and find "PROPERTY". In the Property dropdown, add a line:
+         <option>22 Main Street</option>
+  The words must match the property name exactly.
+
+STEP 5 - CHECK IT
+  Open the site in your browser. Tap the new card, check the photos, the map
+  and the "Apply for this property" button (it should pick the property in
+  the form for you).
+
+
+THINGS THE CLIENT STILL NEEDS TO FILL IN
+========================================
+  1. Applications email: apply.html sends to machethetumelo070@gmail.com. When the owner's
+     email is ready, replace it at the end of the form action line in apply.html.
+     (The first application triggers a one-time FormSubmit confirmation email - click it.)
+     (In most editors: Find and Replace in all files.) The first form
+     submission needs a one-time confirmation click in that inbox.
+  2. Photos: images/hero.jpg and images/<property>/front.jpg, 1.jpg, 2.jpg.
+  3. Make.com link (later): paste it into MAKE_WEBHOOK_URL at the top of
+     script.js.
+  4. Brand spelling: Victory or Victoria? If Victoria, use Find and Replace
+     on "Victory Ticket" across all files.
+  5. Confirm which claims are true before adding them (security, NSFAS,
+     shuttle, prices).
+  6. Have the four policy pages read by the client or a lawyer.
+  7. Test the forms, menu and dark mode on a real phone.

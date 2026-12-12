@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>Residence Rules | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="">
+
+</head>
+
+<body>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="index.html#rent">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- RESIDENCE RULES PAGE: policy text. Each numbered block below is one section.
+         EDIT HERE: have the client (or a lawyer) read every section before the site goes live. -->
+    <main class="page legal">
+        <div class="wrap">
+            <div class="box">
+
+                <!-- PAGE HEADING: small label, title and one-line summary -->
+                <span class="eyebrow">Policies</span>
+                <h1 style="color:var(--navy);text-transform:uppercase;font-size:clamp(28px,5vw,40px)">
+                    Residence Rules
+                </h1>
+                <p class="lead">Standards that keep our properties safe, respectful and comfortable.</p>
+
+                <!-- INTRO BOX: shaded summary at the top of the page -->
+                <div class="legal-callout">
+                    These are the general Victory Ticket residence standards. A specific property or
+                    signed accommodation agreement may include additional reasonable rules. Where
+                    there is a conflict, the signed agreement and applicable law will be considered
+                    together with these rules.
+                </div>
+
+
+                <!-- SECTION: 1. Respect and Conduct -->
+                <section class="legal-card">
+                    <h2>1. Respect and Conduct</h2>
+                    <ul>
+                        <li>Treat fellow residents, staff, visitors, neighbours and service providers with respect.</li>
+                        <li>
+                            Harassment, intimidation, threats, violence, discrimination and
+                            deliberate disturbance of others are not acceptable.
+                        </li>
+                        <li>Residents are responsible for the conduct of their visitors while on the property.</li>
+                    </ul>
+                </section>
+
+
+                <!-- SECTION: 2. Noise and Community Living -->
+                <section class="legal-card">
+                    <h2>2. Noise and Community Living</h2>
+                    <ul>
+                        <li>Keep music, calls, gatherings and other noise at a reasonable level.</li>
+                        <li>
+                            Respect study and sleeping hours and any quiet hour rules communicated
+                            for the property.
+                        </li>
+                        <li>
+                            Do not create repeated disturbances that interfere with another
+                            resident's reasonable use of the accommodation.
+                        </li>
+                    </ul>
+                </section>
+
+
+                <!-- SECTION: 3. Visitors and Occupancy -->
+                <section class="legal-card">
+                    <h2>3. Visitors and Occupancy</h2>
+                    <ul>
+                        <li>Only approved residents may occupy a room on a permanent basis.</li>
+                        <li>
+                            Do not sublet, transfer, sell or give your room or access credentials to
+                            another person without written permission.
+                        </li>
+                        <li>
+                            Visitors must comply with security, access and conduct rules. Property
+                            specific visitor hours or sign in procedures may apply.
+                        </li>
+                    </ul>
+                </section>
+
+
+                <!-- SECTION: 4. Safety and Security -->
+                <section class="legal-card">
+                    <h2>4. Safety and Security</h2>
+                    <ul>
+                        <li>Follow access control, fire safety, emergency and security procedures.</li>
+                        <li>
+                            Do not tamper with locks, alarms, cameras, extinguishers, smoke
+                            detectors, gates or other safety equipment.
+                        </li>
+                        <li>
+                            Report lost keys/access devices, suspicious activity, hazards, damage or
+                            emergencies promptly.
+                        </li>
+                        <li>
+                            Illegal activity and possession or use of items prohibited by law are
+                            not allowed on the property.
+                        </li>
+                    </ul>
+                </section>
+
+
+                <!-- SECTION: 5. Care of Rooms and Shared Areas -->
+                <section class="legal-card">
+                    <h2>5. Care of Rooms and Shared Areas</h2>
+                    <ul>
+                        <li>Keep your room and shared areas reasonably clean and hygienic.</li>
+                        <li>Use furniture, appliances and facilities with reasonable care.</li>
+                        <li>
+                            Do not intentionally damage, remove or alter property belonging to
+                            Victory Ticket or another resident.
+                        </li>
+                        <li>Report maintenance problems early so they can be assessed and addressed.</li>
+                    </ul>
+                </section>
+
+
+                <!-- SECTION: 6. Damage and Responsibility -->
+                <section class="legal-card">
+                    <h2>6. Damage and Responsibility</h2>
+                    <p>
+                        Residents may be held responsible, in accordance with the accommodation
+                        agreement and applicable law, for loss or damage caused intentionally or
+                        negligently by them or their visitors. Normal wear and tear is not treated
+                        in the same way as deliberate or negligent damage.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 7. Shared Facilities, Wi-Fi and Utilities -->
+                <section class="legal-card">
+                    <h2>7. Shared Facilities, Wi-Fi and Utilities</h2>
+                    <ul>
+                        <li>
+                            Use kitchens, bathrooms, lounges, laundry areas and other shared
+                            facilities fairly and leave them reasonably clean after use.
+                        </li>
+                        <li>Do not deliberately waste water, electricity or other utilities.</li>
+                        <li>
+                            Where Wi-Fi is provided, use it lawfully and do not interfere with the
+                            network or other residents' access.
+                        </li>
+                    </ul>
+                </section>
+
+
+                <!-- SECTION: 8. Smoking, Alcohol and Property-Specific Restrictions -->
+                <section class="legal-card">
+                    <h2>8. Smoking, Alcohol and Property-Specific Restrictions</h2>
+                    <p>
+                        Smoking, vaping, alcohol and similar matters are subject to the rules
+                        communicated for the specific property and applicable law. Residents must
+                        obey any clearly displayed or written restrictions.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 9. Access for Maintenance and Emergencies -->
+                <section class="legal-card">
+                    <h2>9. Access for Maintenance and Emergencies</h2>
+                    <p>
+                        Victory Ticket may need reasonable access to rooms for maintenance,
+                        inspection, safety or emergency purposes in accordance with the
+                        accommodation agreement and applicable law. Except in an emergency or where
+                        the law allows otherwise, reasonable notice should be given where required.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 10. Breaches of the Rules -->
+                <section class="legal-card">
+                    <h2>10. Breaches of the Rules</h2>
+                    <p>
+                        Where a rule is breached, Victory Ticket may investigate, communicate with
+                        the resident and take proportionate action allowed by the accommodation
+                        agreement and law. Serious safety, security, violence or unlawful conduct
+                        matters may require urgent action.
+                    </p>
+                    <p>
+                        Residents should be given a reasonable opportunity to raise concerns or
+                        explain relevant circumstances where appropriate.
+                    </p>
+                </section>
+
+
+                <!-- SECTION: 11. Questions or Reports -->
+                <section class="legal-card">
+                    <h2>11. Questions or Reports</h2>
+                    <div class="legal-contact">
+                        <div><strong>Phone / WhatsApp</strong><a href="tel:+27714118448">071 411 8448</a> · <a href="https://wa.me/27714118448" target="_blank" rel="noopener">WhatsApp</a></div>
+                        <div><strong>Website</strong>this website</div>
+                    </div>
+                </section>
+
+
+                <!-- LINKS TO THE OTHER POLICY PAGES -->
+                <div class="legal-crosslinks" aria-label="Other legal documents">
+                    <a href="terms.html"><span>Legal</span><strong>Terms &amp; Conditions</strong></a>
+                    <a href="privacy.html"><span>Privacy</span><strong>Privacy Policy</strong></a>
+                    <a href="residence-rules.html"><span>Living</span><strong>Residence Rules</strong></a>
+                    <a href="cancellation-policy.html"><span>Bookings</span><strong>Cancellation Policy</strong></a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
