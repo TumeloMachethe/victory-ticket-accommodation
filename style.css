@@ -1723,3 +1723,91 @@ html.is-loading #skel.out {
     }
 
 }
+
+/* ============================================================
+   RENT PAGE (rent.html)
+   One row per room type: the room photo on the left, the price and
+   details on the right. On phones the photo sits above the details.
+   ============================================================ */
+
+.rent-list {
+    display: grid;
+    gap: 26px;
+    margin-top: 34px;
+}
+
+.rent-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    padding: 0;
+    overflow: hidden;
+}
+
+.rent-row .ph {
+    border-radius: 0;
+    aspect-ratio: auto;
+    min-height: 320px;
+}
+
+.rent-row .b {
+    padding: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.rent-row h2 {
+    font-size: clamp(26px, 4vw, 34px);
+    color: var(--navy);
+}
+
+.rent-price {
+    font-size: clamp(38px, 6vw, 54px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--green);
+    margin-top: 8px;
+}
+
+.rent-price small {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.rent-row ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 18px;
+    display: grid;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.rent-row li:before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.rent-row:hover {
+    transform: none;
+}
+
+@media (max-width: 860px) {
+    .rent-row {
+        grid-template-columns: 1fr;
+    }
+
+    .rent-row .ph {
+        min-height: 0;
+        aspect-ratio: 16/10;
+    }
+
+    .rent-row .b {
+        padding: 24px;
+    }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE SETTINGS: text type and phone screen sizing. Leave these as they are. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <!-- BROWSER TAB ICONS (favicons) -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="favicon-180.png">
+
+    <!-- STYLES: our own style sheet, the icon set (Font Awesome) and the Arimo font -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE TITLE: shown in the browser tab and on Google -->
+    <title>Rent | Victory Ticket</title>
+
+    <!-- EDIT HERE (optional): a short description shown under the page title on Google.
+         Keep it to one or two sentences. Do not add claims that are not confirmed. -->
+    <meta name="description" content="Room prices for Victory Ticket student accommodation in Gqeberha (Port Elizabeth). Sharing ensuite and single rooms.">
+
+</head>
+
+<body>
+
+    <!-- TOP MENU: logo, page links, light/dark button, Apply button and the phone menu button.
+         The same menu is repeated on every page. If you change it, change it on every page. -->
+    <header>
+        <nav class="wrap">
+
+            <!-- Logo (tap it to go to the home page) -->
+            <a class="logo" href="index.html">
+                <img src="logo.png" alt="Victory Ticket Student Accommodation">
+            </a>
+
+            <!-- Menu links (on phones they stay hidden until the burger button is tapped) -->
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="properties.html">Properties</a>
+                <a href="rent.html">Rent</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#forecast-sec">Forecast</a>
+                <a href="index.html#why">Why us</a>
+            </div>
+
+            <!-- Light / dark mode button (script.js draws the icon) -->
+            <button id="theme" aria-label="Toggle light or dark mode"></button>
+
+            <!-- Apply button: goes to the application form -->
+            <a class="btn sm" href="apply.html">Apply</a>
+
+            <!-- Phone menu button (the burger) -->
+            <button id="burger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- RENT PAGE: room types with the price and a photo of the room -->
+    <main class="page">
+        <div class="wrap">
+            <span class="eyebrow">Rent</span>
+            <h1 style="color:var(--navy);font-size:clamp(30px,6vw,52px)">Room prices</h1>
+            <p class="lead">Choose the room that suits you, then apply online in a few minutes.</p>
+
+            <div class="rent-list">
+
+                <!-- ROOM TYPE: photo on the left, price and details on the right.
+                     EDIT HERE: change the price, the list and the photo (images/rent/) -->
+                <div class="card rent-row rv">
+                    <div class="ph">
+                        Photo
+                        <img src="images/rent/8.jpeg" alt="Sharing ensuite room" loading="lazy" onerror="this.remove()">
+                    </div>
+                    <div class="b">
+                        <h2>Sharing ensuite</h2>
+                        <div class="rent-price">R3 500 <small>per month</small></div>
+                        <p class="notice" style="font-size:14px">Private students: R1 750 deposit (half the price)</p>
+                        <ul>
+                            <li>Ensuite bathroom</li>
+                            <li>Shared with one other student</li>
+                        </ul>
+                        <p style="display:flex;gap:12px;flex-wrap:wrap">
+                            <a class="btn" href="apply.html">Apply now</a>
+                            <a class="btn outline" href="https://wa.me/27714118448?text=Hi%20Victory%20Ticket%2C%20I%27d%20like%20to%20know%20about%20the%20sharing%20ensuite%20room." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ROOM TYPE: photo on the left, price and details on the right.
+                     EDIT HERE: change the price, the list and the photo (images/rent/) -->
+                <div class="card rent-row rv">
+                    <div class="ph">
+                        Photo
+                        <img src="images/rent/7.jpeg" alt="Single room" loading="lazy" onerror="this.remove()">
+                    </div>
+                    <div class="b">
+                        <h2>Single room</h2>
+                        <div class="rent-price">R4 950 <small>per month</small></div>
+                        <p class="notice" style="font-size:14px">Private students: R2 475 deposit (half the price)</p>
+                        <ul>
+                            <li>Your own room</li>
+                        </ul>
+                        <p style="display:flex;gap:12px;flex-wrap:wrap">
+                            <a class="btn" href="apply.html">Apply now</a>
+                            <a class="btn outline" href="https://wa.me/27714118448?text=Hi%20Victory%20Ticket%2C%20I%27d%20like%20to%20know%20about%20the%20single%20room." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="notice" style="margin-top:22px">NSFAS students: the monthly rent is determined by NSFAS. Private paying students: a deposit of half the room price is required to secure your room.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER: logo, policy links, contact email and copyright. Repeated on every page. -->
+    <footer>
+        <div class="wrap">
+
+            <img src="logo.png" alt="Victory Ticket">
+
+            <div>
+                <!-- Links to the policy pages -->
+                <div class="flinks">
+                    <a href="properties.html">Properties</a>
+                    <a href="rent.html">Rent</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="cancellation-policy.html">Cancellations</a>
+                    <a href="residence-rules.html">Residence Rules</a>
+                </div>
+
+                <!-- CONTACT: call and WhatsApp number. Change it here if the number changes. -->
+                <p class="fcontact">
+                    <a href="tel:+27714118448"><i class="fas fa-phone"></i> 071 411 8448</a>
+                    <a href="https://wa.me/27714118448" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                </p>
+            </div>
+
+            <div>&copy; 2026 Victory Ticket</div>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPT: makes the menu, dark mode, forecast and forms work -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

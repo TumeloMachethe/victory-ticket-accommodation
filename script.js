@@ -58,7 +58,7 @@ const LOADING_MAX_MS = 4000;                   // ...and never longer than this,
    - The email that receives applications: it is the end of the "action" line
      of the form in apply.html (https://formsubmit.co/EMAIL).
    - The phone / WhatsApp number: search every file for 27714118448 and
-     071 411 8448 and replace them (footer, rent section, property pages).
+     071 411 8448 and replace them (footer, rent page, property pages).
    - The list of properties: see HOW-TO-ADD-A-PROPERTY.txt. Properties are
      listed in index.html, properties.html and the dropdown in apply.html.
 */
