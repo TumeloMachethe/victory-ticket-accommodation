@@ -49,7 +49,7 @@ const THEME_STORAGE_KEY = 'vt-theme';          // name used to remember light / 
 const STAGGER_STEP_MS = 80;                    // gap between cards that fade in together (1000 = one second)
 const STAGGER_MAX_STEPS = 5;                   // after this many cards the gap stops growing
 const THANK_YOU_PAGE = 'thankyou.html';        // page shown after a form is sent
-const EMAIL_PLACEHOLDER = 'vtaccommodation@gmail.com';   // safety check: a form still containing this text will not send
+const EMAIL_PLACEHOLDER = 'YOUR_EMAIL_HERE';   // safety check: a form still containing this text will not send
 const LOADING_MIN_MS = 700;                    // the home page loading screen shows for at least this long
 const LOADING_MAX_MS = 4000;                   // ...and never longer than this, even on a slow connection
 
